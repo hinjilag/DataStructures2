@@ -1,0 +1,45 @@
+{
+  "app": "dbdiga",
+  "version": 1,
+  "sql": "CREATE TABLE Users (\n    id INT PRIMARY KEY AUTO_INCREMENT,\n    user_name VARCHAR(100) NOT NULL UNIQUE,\n    photo_url VARCHAR(500),\n    bio TEXT,\n    date_of_birth DATE NOT NULL\n);\n\nCREATE TABLE Posts (\n    id INT PRIMARY KEY AUTO_INCREMENT,\n    photo_url VARCHAR(500),\n    description TEXT,\n    likes_count INT NOT NULL,\n    created_at DATETIME NOT NULL\n);\n\nCREATE TABLE users_posts(\n    user_id INT,\n    post_id INT,\n    FOREIGN KEY (user_id ) REFERENCES Users (id),\n    FOREIGN KEY (post_id ) REFERENCES Posts (id)\n);\n\nCREATE TABLE Stories(\n    id INT PRIMARY KEY AUTO_INCREMENT,\n    author_id INT NOT NULL,\n    media_url VARCHAR(500),\n    music_url VARCHAR(500),\n    created_at TIMESTAMP NOT NULL,\n    FOREIGN KEY (author_id) REFERENCES Users(id)\n);\n\nCREATE TABLE Settings(\n    id INT PRIMARY KEY AUTO_INCREMENT,\n    user_id INT UNIQUE,\n    dark_theme BOOLEAN DEFAULT false,\n    is_private BOOLEAN DEFAULT false,\n    language VARCHAR(10) DEFAULT 'eng',\n    FOREIGN KEY (user_id ) REFERENCES Users (id)\n);\n\nCREATE TABLE Comments (\n    id INT PRIMARY KEY AUTO_INCREMENT,\n    author_id INT NOT NULL,\n    post_id INT NOT NULL,\n    comment_text TEXT NOT NULL,\n    likes_count INT DEFAULT 0,\n    created_at DATETIME NOT NULL,\n    FOREIGN KEY (author_id ) REFERENCES Users (id),\n    FOREIGN KEY (post_id ) REFERENCES Posts(id)\n);\n\nCREATE TABLE Messages(\n    id INT PRIMARY KEY AUTO_INCREMENT,\n    sender_id INT NOT NULL,\n    recipient_id INT NOT NULL,\n    message_text TEXT NOT NULL,\n    is_read BOOLEAN DEFAULT FALSE,\n    created_at DATETIME NOT NULL,\n    FOREIGN KEY (sender_id ) REFERENCES Users (id),\n    FOREIGN KEY (recipient_id ) REFERENCES Users (id)\n);\n",
+  "dialect": "mysql",
+  "positions": {
+    "users": {
+      "x": 384,
+      "y": -99
+    },
+    "posts": {
+      "x": 184,
+      "y": 213
+    },
+    "users_posts": {
+      "x": 186,
+      "y": -7
+    },
+    "stories": {
+      "x": 711,
+      "y": 138
+    },
+    "settings": {
+      "x": 705,
+      "y": -422
+    },
+    "comments": {
+      "x": 77,
+      "y": -312
+    },
+    "messages": {
+      "x": 956,
+      "y": -211
+    }
+  },
+  "camera": {
+    "x": 290,
+    "y": 366,
+    "scale": 0.7676
+  },
+  "annotations": [],
+  "hidden": [],
+  "manualLinks": [],
+  "colors": {}
+}
